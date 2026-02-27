@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jis-iam-bridge"
+version = "0.1.0"
+description = "Bridge legacy IAM (Active Directory, LDAP, SAML, OAuth) to JIS cryptographic identity — no middleman migration"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "J. van de Meent", email = "jasper@humotica.com" },
+    { name = "R. AI", email = "root_idd@humotica.nl" },
+]
+maintainers = [
+    { name = "Humotica AI Lab", email = "ai@humotica.nl" },
+]
+keywords = ["jis", "iam", "bridge", "active-directory", "ldap", "saml", "oauth", "identity", "migration"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration :: Authentication/Directory",
+]
+dependencies = [
+    "tibet-core>=0.2.0",
+]
+
+[project.optional-dependencies]
+ldap = ["python-ldap>=3.4.0"]
+full = ["rich>=13.0.0"]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[project.scripts]
+jis-iam-bridge = "jis_iam_bridge.cli:main"
+
+[project.urls]
+Homepage = "https://humotica.com"
+Repository = "https://github.com/jaspertvdm/jis-iam-bridge"
+Documentation = "https://humotica.com/docs/jis-iam-bridge"
+"Bug Tracker" = "https://github.com/jaspertvdm/jis-iam-bridge/issues"
+"JIS Identity" = "https://pypi.org/project/jis-core/"
+"IETF JIS Draft" = "https://datatracker.ietf.org/doc/draft-vandemeent-jis-identity/"
